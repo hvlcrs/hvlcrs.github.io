@@ -37,8 +37,23 @@ googleAnalytics = "G-FGK4KTMB0L"
   filename = 'sitemap.xml'
   priority = 0.5
 
+[mediaTypes."text/markdown"]
+  suffixes = ["md"]
+
+[outputFormats.Markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS"]
+  page = ["HTML", "Markdown"]
 
 [related]
   threshold = 0

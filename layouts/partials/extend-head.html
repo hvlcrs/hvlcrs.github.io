@@ -1,0 +1,21 @@
+{{- $sameAs := slice -}}
+{{- range site.Params.author.links -}}
+  {{- range $platform, $url := . -}}
+    {{- if not (strings.HasPrefix $url "mailto:") -}}
+      {{- $sameAs = $sameAs | append $url -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" site.Params.author.name
+  "url" ("about/" | absURL)
+  "image" ("img/avatar.webp" | absURL)
+  "description" site.Params.description
+  "sameAs" $sameAs
+-}}
+<script type="application/ld+json">
+  {{ $person | jsonify | safeJS }}
+</script>
