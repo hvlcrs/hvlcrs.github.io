@@ -1,22 +1,25 @@
 ---
-title: "Rationality of Irrationality"
-description: "Why irrational behavior can be rational, explored through game theory and the prisoner's dilemma. Understanding human decision making in imperfect information environments."
+title: "When Irrational Choices Make Sense"
+description: "How game theory and the prisoner's dilemma explain why choices that look irrational can be reasonable under uncertainty."
 date: 2025-04-20
 tags: ["thought", "psychology"]
 ---
 
-Have you ever done something that felt completely off or even downright silly in the moment, only to realize later that it was exactly what you needed? I recently experienced that exact twist of fate moment, and it lit a spark in me to write this post.
+A recent experience made me think about decisions that look odd in the moment but make sense later. Sometimes an irrational choice is the right one.
 
-## When Does Irrationality Become the Right Thing?
+## Shark or mosquito?
 
-Let’s start with a quick question, which do you think is more deadly, a shark or a mosquito? I bet most people would immediately say shark, right? However, the fact is, on [average shark account for about 5-6 death](https://worldanimalfoundation.org/advocate/shark-attack-statistics/) annually. Mosquitos, on the other hand is the [cause of almost 700.000 deaths](https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases) every year. Interesting isn't it?
-This little example shows that sometimes, what looks like a bizarre or irrational comparison can actually shed light on much deeper truths. However situation in real life can be pretty murky. As Bryan Caplan points out in his book, [The Myth of Rational Voter](https://www.goodreads.com/book/show/698866.The_Myth_of_the_Rational_Voter), this behavior comes down to two things:
+Which is more dangerous, a shark or a mosquito? Most people say shark. Yet sharks account for about [5-6 deaths each year](https://worldanimalfoundation.org/advocate/shark-attack-statistics/), while mosquitoes cause almost [700,000 deaths](https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases).
 
-* People tends to have preference over beliefs.
-* The cost of individual to hold irrational beliefs is low.
+An odd comparison can reveal a useful point. Real life is still murkier than this example. As Bryan Caplan explains in [The Myth of the Rational Voter](https://www.goodreads.com/book/show/698866.The_Myth_of_the_Rational_Voter), two factors help explain the behavior:
 
-## Rational Irrationality Through the Lens of Game Theory
+- People can have preferences about their beliefs.
+- The personal cost of holding an irrational belief can be low.
 
-I often the think the easiest way to explain this is with a little help from [game theory](https://plato.stanford.edu/entries/game-theory/). Picture the classic prisoner’s dilemma, two gang members are stuck in solitary cells, each serving a one year sentence with no way to talk to each other. Then the cops propose a Faustian bargain, if one testifies against the other, they’ll go free while their partner gets three years in prison. If both spill the beans, they each get two years.
+## The prisoner's dilemma
 
-Now, the best outcome for both would be to stay silent, getting off lightly together. But here’s where it gets messy. In real life, we never have perfect information about what someone else might do, and that gap is quickly filled with our gut reactions and emotions. This is a neat demonstration of how even “irrational” choices can be strategically rational when you factor in human unpredictability. Information is our weapon to reduce the probability making those horrendeous error, but we also have to watch out for confirmation bias, which can cloud our judgment.
+[Game theory](https://plato.stanford.edu/entries/game-theory/) provides a useful example. In the classic prisoner's dilemma, two gang members sit in separate cells and cannot talk. Each faces a one-year sentence. The police offer a deal: if one testifies against the other, the first goes free and the partner gets three years. If both testify, each gets two years.
+
+The best outcome for both is to stay silent and receive a lighter sentence. Real life adds uncertainty. We never know exactly what the other person will do, so gut reactions and emotions fill the gap. That helps explain why a choice that looks irrational can still be reasonable when other people are unpredictable.
+
+Information reduces the chance of a serious error, but confirmation bias can cloud our judgment. The goal is to see both the decision and the uncertainty around it.

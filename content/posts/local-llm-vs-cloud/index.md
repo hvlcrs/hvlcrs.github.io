@@ -1,50 +1,50 @@
 ---
-title: "Local vs Cloud LLMs Use Cases"
-description: "Compare local vs cloud-based LLMs and RAG for private code workflows. Setup guide using Msty, Ollama, and Continue in VSCode, keep proprietary data off third party servers."
+title: "Local LLMs for Private Work"
+description: "A local LLM setup with Msty, RAG, and Continue in VS Code for documents and code that need to stay on your machine."
 date: 2024-11-28
 tags: ["llm", "ai"]
 ---
 
-## ChatGPT, Copilot, Gemini... and LocalLLM
+## Why keep some work local
 
-In the current AI landscape, cloud providers like ChatGPT, Claude or Gemini are the default for general tasks.
+Cloud models from ChatGPT, Claude, and Gemini are the default for many general tasks. The tradeoff is clear when the work involves sensitive documents, internal system designs, or proprietary code. Sending that material to a third party creates a data governance risk. Prompts sent to a cloud model can also become part of its training process.
 
-However, for engineers handling sensitive documents, internal system architectures, or proprietary codebases, the "cloud- irst" approach presents a significant data governance risk.
+For private workflows, I moved some work to a local LLM. That keeps the data on my machine while preserving most of the productivity benefit.
 
-When you prompt a cloud LLM, your data often becomes part of the training loop. To mitigate this without losing the productivity gains of AI, I’ve shifted to a Local LLM architecture for my private workflows.
+## The local setup
 
-## LocalLLM setup
+For local execution, I use [Msty](https://msty.app/). Tools such as `llama.cpp` and `LMStudio` offer more control, but Msty provides a clean interface and a built-in local server. That makes integration with other tools simpler.
 
-For local execution, I use [Msty](https://msty.app/). While tools like `llama.cpp` or `LMStudio` offer more granular control, Msty provides a robust UI and a built-in local server that simplifies integration with other tools.
 ![msty](./local-llm-vs-cloud-0.webp)
 
-My setup is quite simple, I installed one of the most popular model from HuggingFace, Meta's `LLama 3.1 8B` for general use.
-I use `Codegemma` for code related stuffs, and `Mixed Breed Embed Large` for RAGs.
-Those three models alrady covers almost all of my use case.
+I installed Meta's `Llama 3.1 8B` from Hugging Face for general use, `Codegemma` for code, and `Mixed Breed Embed Large` for RAG. Those three cover most of my needs.
+
 ![model](./local-llm-vs-cloud-1.webp)
 
-## Use cases
+## RAG for personal documents
 
-The most impactful part of a local setup is the Retrieval Augmented Generation (RAG) capability. By tokenizing local PDFs or technical books into a vector database, I can query my own "Knowledge Stack."
+The most useful feature is Retrieval-Augmented Generation (RAG). I can turn local PDFs and technical books into a vector database, then query my own collection.
 
-This transforms static documentation into an interactive agent. Instead of grepping through 500-page manuals for a specific circuit breaker pattern or API versioning rule, I can ask the local model for the exact context saving hours of manual search without ever uploading the data to a third party server.
+This turns static documentation into an interactive reference. Instead of searching a 500-page manual for a circuit breaker pattern or an API versioning rule, I can ask the local model for the relevant context. That can save hours of manual search, and the data never leaves my machine.
+
 ![model](./local-llm-vs-cloud-2.webp)
 
-For code assistance, I use a VSCode extension called [Continue](https://marketplace.visualstudio.com/items?itemName=Continue.continue). Even though it's rarely used, I find it quite helpful to analyze and review proprietary code without breaking any NDA since everything runs locally.
+For code assistance, I use the VS Code extension [Continue](https://marketplace.visualstudio.com/items?itemName=Continue.continue). I do not use it often, but it helps me review proprietary code without sending it outside the machine, which matters for NDA compliance.
 
-## Continue integration with Visual Studio Code
+## Connect Continue in VS Code
 
-### Step 1: Install the model
+### Install the models
 
-First things first, let's get that model installed in Msty. It's super straightforward! Just download it from the `Local AI Models`. Personally, I love using two models for my coding needs: `codegemma:7B` for general code completion and `starcoder2:7b` for tab completion. After you've got those models, make sure your local server is up and running in the background—it usually runs on port 10000 by default.
+Download the models inside Msty from `Local AI Models`. For coding, I use `codegemma:7B` for general code completion and `starcoder2:7b` for tab completion. Start the local server after the download. It runs on port 10000 by default.
+
 ![codecompletion](./local-llm-vs-cloud-3.webp)
 
-### Step 2: Install the VSCode extension
+### Install the extension
 
-Next up, let's get the extension from the VSCode [marketplace](https://marketplace.visualstudio.com/items?itemName=Continue.continue). Once you've finished installing it, it's time to configure the remote target through the `config.json` file. You can find all the nitty-gritty details here:
+Install Continue from the VS Code [marketplace](https://marketplace.visualstudio.com/items?itemName=Continue.continue). Then configure the local server address in `config.json`. Open the settings from the Continue chat tab's context menu.
+
 ![codecompletion](./local-llm-vs-cloud-4.webp)
-Just access the file settings from the Continue chat tab context menu.
 
-### Step 3: Fine-tuning and tweaks
+### Adjust the configuration
 
-Want to make some tweaks and adjustments? You can read all about the settings and configurations directly from the Continue [docs](https://docs.continue.dev/customize/model-providers/more/msty).
+The Continue [documentation](https://docs.continue.dev/customize/model-providers/more/msty) covers the available Msty settings and model options.

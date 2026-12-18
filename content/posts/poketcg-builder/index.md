@@ -1,27 +1,26 @@
 ---
-title: "Building an AI Assisted Pokemon TCG Deck Builder"
-description: "Build an AI assisted Pokemon TCG deck builder using RAG, Milvus vector database, Ollama embeddings, and an MCP server. A complete tutorial from web scraping to Open WebUI deployment."
+title: "An AI-Assisted Pokémon TCG Deck Builder"
+description: "How I built a Pokémon TCG deck-building assistant with web scraping, Milvus, Ollama embeddings, RAG, an MCP server, and Open WebUI."
 date: 2025-05-11
 tags: ["dev", "llm", "ai"]
 ---
 
-Pokémon has always been a huge part of my life! Every time a new game drops, you can bet it’s a day-one purchase for me. The Trading Card Game (TCG), however, has been a different story. Initially, I collected Pokémon cards just for fun, no competitive play, just pure joy. But my collection came to an abrupt halt when my parents banned me from collecting them.
+Pokémon has always been a big part of my life. I buy each new game on release day. The Trading Card Game (TCG) was different. I collected cards for fun and never played competitively, but my parents eventually stopped me from collecting them.
 
-Fast forward to a year ago, when I took my daughter to a Pokémon Festival—and that’s when the magic reignited! My little daughter asked for some cool sets and I found myself diving back into the world of Pokémon TCG, both collecting and playing. What amazed me was how little had changed in the game itself. Sure, the competitive meta evolves due to power creep, and cards cycle out every year, but the core mechanics remain familiar.
+Last year, I took my daughter to a Pokémon Festival. She asked for some sets, and I returned to collecting and playing the TCG with her. The game felt familiar. The competitive meta changes with power creep, and cards rotate out each year, but the core mechanics are still the same.
 
-## Application Architecture
+## Building the deck builder
 
-Last weekend, I had some free time and thought, "How can I make deck building easier?" Abruptly, I turned to the internet. But all I found were meta deck explanations and prebuilt tactical deck guides, great for competitive players, but not much help if you want to build a deck around a non meta Pokémon.
-Sure, I could ask the community for advice, but that takes time. Why not use AI to solve this problem?
+With a free weekend, I asked myself how to make deck building easier. Existing guides explained meta decks and prebuilt strategies. That was useful for competitive players, but not for building a deck around a non-meta Pokémon. Asking the community could work, but it takes time. I tried an AI-based approach.
 
-I envisioned a simple system:
+I started with a small system:
 
-- A scraper to gather card data from websites
-- A database to store the information
-- Some retrieval mechanisms to fetch relevant data
-- An MCP server to expose this data to AI agents
+- A scraper for card data
+- A database for storage
+- A retrieval layer for relevant cards
+- An MCP server for AI agent access
 
-So, I started with something like this:
+The initial flow looked like this:
 {{< mermaid >}}
 flowchart TB
     %% Title
@@ -62,33 +61,35 @@ flowchart TB
 
 {{< /mermaid >}}
 
-**TLDR; If you don't want to read the rest of the article and simply want to look at the code, it can be accessed [at the repository](https://github.com/hvlcrs/pokebuilder). Else, let's go on!!**
+If you only want the code, see the [pokebuilder repository](https://github.com/hvlcrs/pokebuilder).
 
-## Scraping the Cards
+## Scraping the cards
 
-The first step was scraping card data. Since I play using the regional Indonesia cards, big websites like [Serebii](https://serebii.net) weren’t an option, some card names differ. That left me with the official Pokémon site, which thankfully provides all the necessary details. With that sorted, I could begin extracting the data!
+The first step was collecting card data. I play with Indonesian regional cards, and some card names differ from the international releases, so sites such as [Serebii](https://serebii.net) did not work. The official Pokémon site provides the details I needed.
+
 ![card-details](./poketcg-builder-1.webp)
-For this task, I chose [crawl4ai](https://github.com/unclecode/crawl4ai). It automatically chunks website sections, making it easier for AI tools to process the data, huge time saver! Once the data was scraped, the next step was storing it in a vector database.
 
-## Embedding and Storing the Data
+I used [crawl4ai](https://github.com/unclecode/crawl4ai) to scrape the site. It automatically chunks website sections, which makes the data easier for AI tools to process. The next step was storing the scraped content in a vector database.
 
-Since I wanted this tool to be accessible online, I initially leaned toward managed services. Carrying my laptop to casual TCG battles? Not cool.
-My database of choice is `Milvus`. There are other capable vector databases like chroma, qdrant, or even supabase. However, Ziliz, the managed Milvus service, is the most generous with it's free offerings. That is the deciding factor.
-I started with OpenAI for embedding, but reality hit fast, no free trial! That led me to explore alternatives like Gemini, Nomic, and others, but each had limitations for text embeddings. Given the large amount of scraped data, I decided to go local instead. Enter `Ollama`!
-Both Ollama and the embedding model can be easily installed with following commands:
+## Embedding and storing the data
+
+I wanted the tool to work online, so I looked at managed services. Access from my phone matters during casual TCG battles, and carrying a laptop does not help.
+
+I chose `Milvus`. Other capable options include Chroma, Qdrant, and Supabase, but Zilliz's managed Milvus service offered the most generous free tier, which made the choice easier.
+
+OpenAI embeddings had no free trial. I looked at Gemini, Nomic, and other models, but each had limits for text embeddings. The scraped dataset was large, so I switched to local embeddings with `Ollama`. Ollama and the embedding model can be installed with these commands:
 
 ```bash
     curl -fsSL https://ollama.com/install.sh | sh
     ollama pull nomic-embed-text
 ```
 
-With the necessary embedding system and the database already set up. The next step is to process the data.
-To keep things simple, I started with just two collections:
+With the embedding system and database ready, I began processing the data. I started with two collections to keep things simple:
 
-- regulations (for game rules and restrictions)
-- cards (for all Pokémon TCG card data)
+- `regulations` for game rules and restrictions
+- `cards` for Pokémon TCG card data
 
-Creating these collections programmatically was straightforward:
+The code creates each collection:
 
 ```python
     schema = milvus_client.create_schema(
@@ -120,18 +121,21 @@ Creating these collections programmatically was straightforward:
         )
 ```
 
-After the code executed, the initiated collections can be seen from Ziliz's dashboard
+The collections then appear in the Zilliz dashboard.
+
 ![ziliz-collections](./poketcg-builder-2.webp)
-Each collection has auto-indexing (because, let’s be honest, I’m lazy 😆), and I use the `COSINE` metric for data relativity. The key takeaway here is that the vector dimension must match the embedding system. If I ever switch to other cloud models, I’ll need to update the schema accordingly.
-Embedding the data using Ollama is ridiculously simple, it’s just one line of code:
+
+Each collection uses auto-indexing and the `COSINE` metric. The important constraint is that the vector dimension must match the embedding model. If I switch to a different cloud model, I need to update the schema.
+
+Ollama embeds the data with one line of code:
 
 ```python
     ollama.embed(model="nomic-embed-text", input=text).embeddings[0]
 ```
 
-## Bringing the MCP Server to Life
+## Creating the MCP server
 
-With everything now standardized, at least in the Python world, spinning up an MCP server is super fast. Thanks to libraries like `FastMCP`, it takes just a few lines of code to get things up and running:
+Libraries such as `FastMCP` make the server setup short in Python:
 
 ```python
     # Initialize FastMCP server
@@ -143,17 +147,17 @@ With everything now standardized, at least in the Python world, spinning up an M
     )
 ```
 
-And just like that, the MCP server is live! 🎉
+Next, I added a RAG system for retrieving relevant data from the database. The MCP server exposes it as a tool that an AI agent can use for deck-building help.
 
-Now that the server is up and running, the next step is to build a RAG system to fetch relevant data from the database. This will be exposed as an MCP tool, allowing an AI agent to use it for deck building assistance.
-For this initial version, the regulations are static, but in the future, I might add features to help build competitive tournament decks, that’s a project for another day!
-When it comes to selecting relevant cards, the idea is simple:
+For this first version, the regulations are static. Features for competitive tournament decks can come later.
 
-- The user prompt is passed as a query to the database.
-- The system finds relevant cards based on keywords.
-- Since most competitive decks use around 15 different cards, I set the query limit to 30 cards, giving some extra flexibility.
+Card selection works in a few steps:
 
-Here’s how the query works:
+- The user prompt becomes a database query.
+- The system finds cards by keyword relevance.
+- The query returns 30 cards. Most competitive decks use about 15 different cards, so the larger limit leaves room to choose.
+
+The search call returns those cards:
 
 ```python
     # Get the context for cards selection
@@ -172,8 +176,7 @@ Here’s how the query works:
     )
 ```
 
-Once the query results are retrieved, I combine the card text based on relevance (distance metric) into a single formatted string. This ensures the information is structured properly for AI processing.
-Now, it’s time to generate the user prompt! This prompt structure ensures the AI understands the deck-building rules, available cards, and user preferences:
+I combine the results into one string, ordered by the distance metric. The prompt then gives the model the deck-building rules, available cards, and user request in separate sections:
 
 ```python
     # Generate the user prompt
@@ -191,56 +194,58 @@ Now, it’s time to generate the user prompt! This prompt structure ensures the 
     """
 ```
 
-Now that everything is set up, it’s time for the testing, whether the MCP server is running correctly. Thankfully, FastMCP comes with a built in MCP inspector tool, making debugging super easy.
-To check if everything is working, simply run:
+FastMCP includes an inspector for testing whether the server works:
 
 ```bash
     mcp dev src/mcp_server.py
 ```
 
-Once the inspector tool is running, you can access it at `http://localhost:6274/#tools`
+The inspector runs at `http://localhost:6274/#tools`.
+
 ![mcp-inspector](./poketcg-builder-3.webp)
 
-Using this tool, we can test the MCP server tools and prompts. Just make sure that the transport type is set to SSE and that it points to the correct URL.
+You can test the server's tools and prompts there. Set the transport type to SSE and point it to the correct URL.
 
 ## Setting up the UI
 
-Since I plan to deploy this application online, I need a web based UI. That led me to [openwebui](https://github.com/open-webui/open-webui), a fantastic web based interface that can run anywhere!
-The good news? It’s super flexible!
-The bad news? It doesn’t support SSE based MCP servers natively.
-But don’t worry, this is easily fixable. All we need is a proxy in front of our MCP server. For this, I used an openwebui extension called [mcpo](https://github.com/open-webui/mcpo), which can be installed globally using `pipx`.
-To run the mcpo server and target our MCP, simply use:
+Because I want to deploy the application online, I needed a web interface. I chose [Open WebUI](https://github.com/open-webui/open-webui), which is flexible and can run in different environments.
+
+Open WebUI does not support SSE-based MCP servers natively. A proxy in front of the server solves that. I used the Open WebUI extension [mcpo](https://github.com/open-webui/mcpo), which you can install globally with `pipx`. Run it against the MCP server with:
 
 ```bash
     mcpo --port 8000 --server-type "sse" -- http://localhost:8051/sse
 ```
 
-While Ollama works great locally, I want to access this from my phone. That means the MCP server needs to process prompts using a cloud machine (or maybe I’ll host it in my local lab—still undecided!).
-For now, I’m keeping things simple, so Gemini it is!
+Ollama works locally, but I want access from my phone. That means the server needs to process prompts on a cloud machine or in my local lab. I have not decided which one yet, so I used Gemini for now.
 
-### Setting up Gemini with OpenWebUI
+### Setting up Gemini with Open WebUI
 
-First, we need to get the Gemini API key to integrate it with OpenWebUI.
+Create a Gemini API key for Open WebUI.
+
 ![gemini-api](./poketcg-builder-4.webp)
-Then, configure the UI to list Gemini as its backend:
 
-- Access the settings and go to Connections
-- Add Gemini backend URL `https://generativelanguage.googleapis.com/v1beta`
-- Add the token
-- Manually add the model ID, for example `gemini-2.0-flash`
+Then configure Gemini as a backend:
+
+- Open the settings and go to Connections.
+- Add the Gemini backend URL `https://generativelanguage.googleapis.com/v1beta`.
+- Add the token.
+- Add the model ID manually, such as `gemini-2.0-flash`.
+
 ![openweb-ui-gemini](./poketcg-builder-5.webp)
 
-### Connecting OpenWebUI to the MCP
+### Connect Open WebUI to MCP
 
-Now, let’s connect the UI to our MCP server:
+Connect the interface to the proxy:
 
-- Access the settings and go to Tools
-- Input the mcpo running proxy URL as the target, by default it is `http://localhost:8000/openapi.json`
+- Open the settings and go to Tools.
+- Set the target to the mcpo URL. The default is `http://localhost:8000/openapi.json`.
+
 ![openweb-ui-mcp](./poketcg-builder-6.webp)
 
-## Time to Build Our Deck
+## Building a deck
 
-With everything set up, we can finally start building our Pokémon TCG deck!
+With the setup complete, I could finally try a deck request.
+
 ![openweb-ui-query](./poketcg-builder-7.webp)
 
-For now, the results feel a bit sketchy, but tweaking the parameters should help refine things. Interestingly, running the prompt directly as a RAG application instead of through MCP yields better results with the current setup, something that still puzzles me.
+The results still feel a bit rough, but adjusting the parameters may improve them. One result still puzzles me: sending the prompt directly through the RAG application gives better results than using MCP with the current setup.
