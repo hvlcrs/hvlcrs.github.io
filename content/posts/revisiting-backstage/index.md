@@ -1,34 +1,34 @@
 ---
-title: "Revisiting Backstage as Developer Portal"
-description: "Revisiting Backstage as a developer portal, how it evolved from a basic service catalog into a central development hub with AI agent integration, MCP actions, and self service scaffolding for modern engineering teams."
+title: "Backstage as a Developer Portal, Revisited"
+description: "How Backstage has grown from a service catalog into a central workflow with plugins, self-service scaffolding, and AI agent access."
 date: 2026-04-29
 tags: ["dev", "ai", "platform-engineering"]
 ---
 
-My first interaction with Backstage took place about three to four years ago. At that time, the feature was quite basic, basically a lightweight system for service cataloging, hosting tech docs, and providing templating engine. I admit, I didn't really utilize it properly back then. Initially, my team leveraged it solely to list our microservices, a necessary step given we managed customer data distributed across numerous clusters. We even built a custom plugin to visualize AWS billing based on customer metadata, but beyond that, our usage was limited.
-In retrospect, I didn't realize that we can actually get more out of it. I missed opportunities to leverage all of its features. My focus was elsewhere, leaving the powerful potential of the platform untapped.
+My first experience with Backstage was about three or four years ago. At the time, it was a lightweight system for a service catalog, technical documentation, and templates. I did not use it well. My team only used it to list our microservices, which was necessary because we managed customer data across many clusters. We also built a plugin that showed AWS billing by customer metadata. Beyond that, our use was limited.
 
-Last year, I had the chance to revisit Backstage, and this time, I approached it with the maturity of the platform and the richness of the modern ecosystem. The difference is astounding. Backstage has matured into a robust platform with a thriving community ecosystem. Where before we were chasing basic features, we now have dedicated plugins available for nearly every use case. The community [rbac](https://github.com/backstage/community-plugins/blob/main/workspaces/rbac/plugins/rbac-backend/README.md), [kubernetes](https://github.com/backstage/backstage/blob/master/plugins/kubernetes/README.md), [prometheus](https://github.com/RoadieHQ/roadie-backstage-plugins/tree/main/plugins/frontend/backstage-plugin-prometheus) would helps a lot if it exists back then.
+I did not see what else the platform could do. My attention was elsewhere, so I missed much of its value. When I revisited Backstage last year, both the platform and its community had changed. Plugins now cover many common needs. The community [RBAC](https://github.com/backstage/community-plugins/blob/main/workspaces/rbac/plugins/rbac-backend/README.md), [Kubernetes](https://github.com/backstage/backstage/blob/master/plugins/kubernetes/README.md), and [Prometheus](https://github.com/RoadieHQ/roadie-backstage-plugins/tree/main/plugins/frontend/backstage-plugin-prometheus) plugins could have helped us several years earlier.
 
-Now, with the landscape changed, I want to ensure that it exists not only as a complement to developer tools but became truly central to their workflow without creating any friction.
+This time, I wanted Backstage to be part of the main developer workflow, not another tool beside it. The goal is to reduce friction instead of adding work.
 
-## Backstage Through a New Lens
+## A more useful service catalog
 
-The service catalog remains the core engine of the portal, but its function has shifted. It is no longer a mere list, it is the singular source of truth for all our products and services. By maintaining up to date dependency and ownership data within the catalog, we gain a living, breathing diagram of the entire company's service architecture.
-The most significant enhancement has been the consolidation of all project documentation within Backstage. Rather than undertaking the massive undertaking of migrating and rewriting all our existing documentation in markdown, we chose a scalable approach, integrating a [Confluence collator](https://github.com/backstage/community-plugins/blob/main/workspaces/confluence/plugins/confluence/README.md). This plugin indexes our existing Confluence knowledge base and surfaces it through Backstage's search capabilities, providing immediate value without too much disruptions.
+The service catalog is still the core of Backstage, but its role has changed. It is no longer just a list. It is the source of truth for products and services. Up-to-date ownership and dependency data gives us an accurate view of the company's service architecture.
 
-Another feature worth to note is the scaffolder. As teams scale and require numerous services, the scaffolder grants them full autonomy to provision new services and infrastructure through self-service workflows. This drastically reduces the communication latency and friction traditionally occurs during dev to infra handoffs.
+Documentation was the biggest improvement for us. We did not want to migrate and rewrite every page in Markdown. Instead, we integrated the [Confluence collator](https://github.com/backstage/community-plugins/blob/main/workspaces/confluence/plugins/confluence/README.md), which indexes our existing Confluence knowledge base and makes it searchable from Backstage. We got value without a disruptive migration.
 
-Furthermore, we now embed relevant monitoring metrics and health signals directly within each component's view. This allows both developers and managers to instantly gauge the readiness and current state of any service or product.
+The scaffolder is another useful feature. As more teams need more services, it lets them create services and infrastructure through self-service workflows. That removes much of the delay and back-and-forth from developer-to-infrastructure handoffs.
 
-##  Empowering the Developer Workflow with AI
+We also show monitoring metrics and health signals on each component page. Developers and managers can see the current state of a service or product without leaving Backstage.
 
-Since using coding agent is a norm now, integrating it with Backstage truly unlocks Backstage's potential, transforming it into a proactive partner in the development lifecycle.
+## Connecting coding agents
 
-With the integration of the [mcp actions backend](https://github.com/backstage/backstage/tree/master/plugins/mcp-actions-backend) and a dedicated [chat interface](https://github.com/backstage/community-plugins/blob/main/workspaces/mcp-chat/plugins/mcp-chat/README.md), developers can now interact with and leverage all consolidated information within Backstage through a natural language whether from inside the portal or from their own coding agent.
-This trove of structured data, comprising service architecture, API details, operational ownership, and code governance guidelines is invaluable. When fed into an AI agent, this information becomes a powerful multiplier of developer productivity.
+Coding agents are now part of normal development, so Backstage belongs in that workflow. The [MCP actions backend](https://github.com/backstage/backstage/tree/master/plugins/mcp-actions-backend) and [chat interface](https://github.com/backstage/community-plugins/blob/main/workspaces/mcp-chat/plugins/mcp-chat/README.md) let developers use Backstage data with natural language, either inside the portal or from their own coding agent.
 
-My approach for this is by exposing the Backstage MCP and integrate it to the developers' coding agent. By default, Backstage can expose catalog, scaffolder, and techdocs action. This is sufficient for normal use cases but beyond this we need to extend the action by yourselves. For example, the default MCP came with `get-entity` tools action. This can help you getting a single Backstage entity information, but how if we actually looking for all components owned by a certain team? This cases can't be covered by the standard toolings. To cover this, we developed built a [custom query action](https://backstage.io/docs/backend-system/core-services/actions-registry/) and exposed it as a tool.
-With a combination of this and something like [Context7](https://context7.com), I can indirectly guide the developers in my organization to produce code that follows all best practices and actually aware of the company's internal code guidelines and standard.
+Backstage holds useful context: service architecture, API details, operational ownership, and code governance guidelines. Giving that context to an agent can help developers find the right information and make fewer guesses.
 
-This also unlocks a lot of use cases for developers. Let's say we want to build a new features that use API from other service, we don't need to switch context from our current workspace since the MCP can retrieve the relevant API docs. Or if we want to rebuild our new client facing SDK, the MCP can covers that area as well. Onboarding cost for a new team member also reduced quite a lot since all the historical data lives within the portal. In essence, the more we feed it with context, the greater the return on investment. It transforms from a static database into a dynamic, intelligent cockpit for engineering excellence.
+My approach is to expose Backstage through MCP and connect it to each developer's coding agent. Backstage exposes catalog, scaffolder, and TechDocs actions by default. That covers common tasks, but some queries need custom actions. The default `get-entity` action can fetch one entity. It cannot answer a question such as "Which components does this team own?" We built a [custom query action](https://backstage.io/docs/backend-system/core-services/actions-registry/) for that and exposed it as a tool.
+
+Together with [Context7](https://context7.com), this can guide developers toward internal standards and existing best practices. It also helps in everyday work. If a developer needs another service's API, the agent can retrieve the relevant documentation without leaving the workspace. The same approach can provide context for rebuilding a client-facing SDK. New team members also spend less time searching because the organization's history and ownership data live in one place.
+
+The value grows with the context behind it. Backstage stops being a static database and becomes a useful part of daily work.

@@ -1,37 +1,44 @@
 ---
-title: "Beyond the Code"
-description: "Explore strategies and insights for architecting software teams to maximize development velocity. Learn how to overcome leadership challenges, avoid common management pitfalls, and boost productivity in tech organizations."
+title: "Designing for Code and People"
+description: "Why software architecture needs to account for team workflows, developer experience, and useful feedback loops as well as code quality."
 date: 2025-08-15
 tags: ["management", "dev"]
 ---
 
-When things fall apart in software projects, the finger pointing usually starts with the code. "It's a technical debt problem." "The architecture is brittle." "We need to refactor." Sure, these are all true, but zooming in only on the technical aspects misses a crucial part of the equation.
-After years of managing engineering teams, I’ve found that technical excellence cannot be divorced from the human systems surrounding it. It isn't just about how services communicate. It’s about the ecosystem of people, processes, and feedback loops that allow that code to exist in the first place.
+When a software project goes wrong, people usually blame the code first. "We have too much technical debt." "The architecture is brittle." "We need to refactor." Those problems may be real, but focusing only on the code misses the people and processes around it.
 
-## It's About People, Not Just Code
+After years of managing engineering teams, I have learned that technical quality depends on the human systems around it. Code does not live by itself. Teams, decisions, workflows, and feedback loops shape how it is written and maintained.
 
-When we build products, we're not just creating systems for end users. We're crafting experiences for everyone who interacts with our system. Every stakeholder is a user of the architecture. If we shift our focus from "Is this code maintainable?" to "How does this change impact the workflow of everyone involved?", we begin to see that technical decisions are actually organizational ones. A minor architectural tweak can either streamline an entire department or create a week of cross-team coordination overhead.
+## Architecture affects people
 
-## Measuring the Abstract
+We often design for end users and forget that every stakeholder is also a user of the architecture. A small technical decision can make a department's work easier, or it can add a week of coordination across teams.
 
-The industry is moving away from purely output based metrics toward a more nuanced understanding of developer experience (DevEx). Frameworks like DORA (focusing on stability and speed) and SPACE (which includes satisfaction and communication) show a growing maturity in how we define effectiveness.
-High performing teams require a balance of "hard" telemetry like deployment frequency and "soft" data like cognitive load and team alignment.
+That changes the question we ask. "Is this code maintainable?" is useful. "How will this change affect the workflow of everyone involved?" is often more useful. Many technical decisions are also organizational decisions.
 
-I’ve seen both ends of the measurement spectrum, neither extreme is a paradise. In environments where nothing gets measured, decisions rely heavily on a hunch. Even with senior developers involved, efforts often miss the mark because we're hunting the loudest problem, not necessarily the biggest one.
-On the other hand, in heavily measured environments, it can be a theatre. When deployment frequency becomes the primary KPI, you might see teams artificially splitting commits or deploying trivial changes to boost their numbers. The underlying productivity problems remain hidden offstage.
+## Measure what helps
 
-Like always, the sweet spots lies somewhere in between. Modern frameworks helps us to look at productivity in full spectrum, placing metrics in harmony and linking them to team goals, rather than optimizing for single metrics in isolation. 
-That’s why the right measurements matter. Good measurement turns abstract frustrations into fixable bottlenecks. Questions like "How long does it take to release a feature?" reveal bottlenecks in our deployment pipeline. "How confident is the team when making changes to core systems?" exposes gaps in testing coverage or documentation. "How many teams need to coordinate for a typical change?" illuminates organizational coupling that might be slowing us down.
+The industry is moving beyond output alone and paying more attention to developer experience. Frameworks such as DORA track stability and speed. SPACE also includes satisfaction and communication. High-performing teams need both hard signals, such as deployment frequency, and softer ones, such as cognitive load and team alignment.
 
-If the data shows that cross team coordination is a recurring bottleneck, the solution isn't just better communication, it’s likely a need to rearchitect team boundaries or decouple services. Balanced measurement allows us to treat organizational friction as a bug that can be fixed.
+I have seen the problems at both ends. When nothing is measured, decisions depend on hunches. Even experienced developers may chase the loudest problem instead of the largest one.
 
-## The Path Forwad
+When everything is measured, the process can turn into theater. If deployment frequency becomes the main target, teams may split commits or deploy trivial changes to improve the number. The underlying productivity problems stay hidden.
 
-Product development is an evolving system, not a one time design choice. [Research](https://dl.acm.org/doi/pdf/10.1145/3639443) shows that elite performers don't just work harder; they build better feedback loops to adjust their trajectory.
-This is why measuring the impact of our architectural decisions becomes crucial. We need feedback loops that tell us whether our changes are actually improving the development experience or just shifting problems around. 
-However, context is everything. The metrics for a startup chasing product market fit are not the same as those for a mature platform serving millions. The goal of product architecture isn't to hit a universal gold standard, but to reach a state where the architecture becomes invisible.
-Developer satisfaction and productivity are in sync, "when people feel positive about what they do and the environment they work in," they naturally produce better results.
-This invisible success doesn't happen by accident. It requires deliberately architecting not just for the code, but for the people who work with that code every day. It means considering all stakeholders, from the developer implementing features to the executive reviewing quarterly metrics.
+The middle ground is more useful. Combine several signals, connect them to team goals, and avoid optimizing one number in isolation. The right questions turn vague frustration into a fixable bottleneck:
 
-Our mission isn’t just to craft great software, it’s to build the kind of systems that empower teams to keep crafting it brilliantly, time after time. That means thinking like architects for the entire product development ecosystem, tracking the metrics that matter, and constantly fine tuning our approach based on what the data whispers (or sometimes shouts) to us.
-The most successful teams I’ve seen know that code architecture and team architecture are two halves of the same whole. They pour just as much heart into the their colleague experience as they do into the user’s. And the very best machination, whether in code or in culture, is so smooth and seamless that no one even notices it’s there, it just quietly makes everything work better.
+- How long does it take to release a feature? That shows where the deployment pipeline is slow.
+- How confident is the team when changing core systems? That can reveal gaps in testing or documentation.
+- How many teams need to coordinate for a typical change? That points to organizational coupling.
+
+If cross-team coordination is a recurring bottleneck, better communication may help. Sometimes the real fix is to change team boundaries or decouple services. Balanced measurement lets us treat organizational friction as a bug.
+
+## Keep the feedback loop alive
+
+Product development changes over time, so the architecture needs to change with it. [Research](https://dl.acm.org/doi/pdf/10.1145/3639443) shows that high performers do more than work harder. They build better feedback loops.
+
+We need to know whether an architectural change improves development or simply moves the problem somewhere else. The right metrics still depend on context. A startup searching for product-market fit needs different signals from a mature platform serving millions of users. There is no universal standard. A good architecture disappears into the background.
+
+Developer satisfaction and productivity are connected. As one view puts it, "when people feel positive about what they do and the environment they work in," they produce better results.
+
+That result requires deliberate design for the code and for the people who work with it every day. Everyone matters, from the developer implementing a feature to the executive reviewing quarterly metrics.
+
+The best teams I have seen treat code architecture and team architecture as related parts of one system. They care as much about their colleagues' experience as they do about the user's. Good design, whether in code or in team culture, makes work easier without calling attention to itself.
