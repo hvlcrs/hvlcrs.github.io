@@ -156,7 +156,11 @@ smartTOCHideUnfocusedChildren = true
   # globalWidgetPosition = "Right"
 
 [kofi]
+  identifier = "hvlcrs"
   globalWidget = true
+  globalWidgetText = "Support me"
+  globalWidgetBackgroundColor = "#ffffff"
+  globalWidgetTextColor = "#323842"
 
 [mailchimp]
   newsletter = true
