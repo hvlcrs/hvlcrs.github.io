@@ -1,6 +1,6 @@
 ---
 title: "Programming Is Dead. Long Live Software Engineering."
-description: "Why cheaper code moves the constraint to clearer intent, reliable checks, and the system a team uses to turn ideas into dependable software."
+description: "Why cheaper code shifts value from writing software to designing a software factory built around clear intent, reliable checks, shared knowledge, and human judgment."
 date: 2026-12-18
 tags: ["dev", "management"]
 ---
@@ -9,7 +9,7 @@ For most of my career, writing code felt like the job. I started with a problem,
 
 AI coding tools are changing that picture. They can produce working code, tests, migrations, and explanations in less time than I can write the first draft. Yet the important change is not typing speed. When producing code becomes fast, the slow parts of software development become easy to see.
 
-We notice unclear goals, weak feedback, review queues, and risks that nobody owns. Google Cloud's [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) says the same thing in a different way. AI accelerates software development, but it can also expose weaknesses downstream. The center of gravity is moving from programming to software engineering.
+We notice unclear goals, weak feedback, review queues, and risks that nobody owns. AI accelerates software development, but it can also expose weaknesses downstream. The center of gravity is moving from programming to software engineering.
 
 ## Programming is dead. Long live software engineering.
 
@@ -24,8 +24,6 @@ The programmer is not dead. The idea that programming is the whole job is dying.
 ## Code is cheap. Ownership is not.
 
 Generating code feels like progress because code is visible. A large pull request looks like a large amount of work. That was a useful signal when writing every line took time. It is a poor signal now.
-
-The [DORA research](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) gives a reason to care about more than output. It reports that 90% of survey respondents use AI at work and that more than 80% believe it has increased their productivity. Still, 30% report little or no trust in AI-generated code. The report found a positive relationship between AI adoption and delivery throughput, while the relationship with delivery stability remained negative.
 
 A first draft is cheap to create, but the result is not cheap to own. Every line adds a dependency, a failure mode, a security surface, or maintenance work. A small change in the right place can be better than a thousand generated lines. The expensive questions are not about how fast the code appeared:
 
@@ -44,7 +42,9 @@ There is a useful comparison with industrialization. Before factories, skilled p
 
 Software is moving in a similar direction. We cared about code as craft: naming, structure, and careful design. Those still matter. But the advantage now comes from how a team organizes the whole production system around the work. Coding tools are one station on that line. The factory also includes how ideas enter the system, how code is reviewed, how tests run, how changes reach production, and how production sends feedback back.
 
-The DORA report reaches a related conclusion. It says the value of AI depends on the system of work around it. It points to internal platforms, clear workflows, and aligned teams as important conditions, and it finds a direct correlation between a high-quality internal platform and an organization's ability to gain value from AI. That platform is part of the software factory.
+The numbers from manufacturing make this shift easier to see. [U.S. manufacturing employment](https://fred.stlouisfed.org/series/MANEMP) reached 19.6 million in June 1979 and fell by about 35%, to 12.7 million, by November 2026. Over roughly the same period, the [Federal Reserve's real manufacturing output index](https://fred.stlouisfed.org/series/IPMAN) rose from 48.4 to 101.4, or about 2.1 times its earlier level. Trade and product mix also changed, so employment alone is not a clean measure of automation. Still, the factory made more output with fewer direct production workers as machines, controls, standardization, schedules, and maintenance carried more of the work.
+
+Google Cloud's [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) shows the same question moving into software. It reports that 90% of survey respondents use AI at work and that more than 80% believe it has increased their productivity. Still, 30% report little or no trust in AI-generated code. The report found a positive relationship between AI adoption and delivery throughput, while the relationship with delivery stability remained negative. It says the value of AI depends on the system of work around it and finds a direct correlation between a high-quality internal platform and an organization's ability to gain value from AI. That platform is part of the software factory.
 
 The comparison with physical manufacturing is not perfect. Software changes while it is used, and its raw material is often an unclear idea rather than a fixed specification. Still, the lesson is useful. Do not optimize one worker or one tool while the rest of the line is idle or unstable.
 
@@ -52,7 +52,7 @@ The comparison with physical manufacturing is not perfect. Software changes whil
 
 When code arrives faster, it piles up in front of the next constraint. A product owner may be slow to resolve an ambiguous requirement. One engineer may be the only person who understands a critical system. A review or security approval may wait in a queue. Production changes may need coordination that cannot be automated.
 
-This is already visible in code review. GitHub's article on [reviewing agent pull requests](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/) says agent-generated changes are filling review queues. It reports that more than one in five code reviews on GitHub now involve an agent. One developer can start many coding sessions in a short time, but human review capacity does not increase at the same rate.
+This is already visible in code review. GitHub's article on [reviewing agent pull requests](https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/) says agent-generated changes are filling review queues. It reports that Copilot code review processed more than 60 million reviews and grew tenfold in less than a year. More than one in five code reviews on GitHub now involve an agent. One developer can start many coding sessions in a short time, but human review capacity does not increase at the same rate.
 
 Teams may respond by pushing people to work faster. That treats a system problem as a personal failure. In many cases, the faster the coding stage becomes, the more clearly it exposes an old bottleneck somewhere else.
 
@@ -90,7 +90,7 @@ This shift does not put code review behind the result. It changes the reason for
 
 The research and practical guidance point to the same lesson. The advantage does not come from one model or one coding tool. It comes from the system that receives ideas, produces changes, tests them, releases them, and learns from what happens next.
 
-- Start with a clear user problem and intent. DORA connects AI success with a user-centered focus. Define acceptance criteria, constraints, and non-goals.
+- Start with a clear user problem and intent. Define acceptance criteria, constraints, and non-goals.
 - Invest in the internal platform. Make common work easy to do correctly. Reduce waiting, repeated setup, and unclear ownership.
 - Automate mechanical checks. Reserve human review for context, assumptions, security, and changes with serious operational risk.
 - Require evidence. For a bug fix, use a test that fails before the fix and passes after it. Do not let convenience weaken continuous integration.
