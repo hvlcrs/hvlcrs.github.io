@@ -60,7 +60,15 @@ jobs:
         run: |
           hugo \
             --minify \
+            --panicOnWarning \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Verify LLM outputs
+        run: |
+          test -f public/llms.txt
+          test -f public/about/index.md
+          for html in public/posts/*/index.html; do
+            test -f "${html%index.html}index.md"
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
