@@ -25,14 +25,9 @@ The programmer is not dead. The idea that programming is the whole job is dying.
 
 Generating code feels like progress because code is visible. A large pull request looks like a large amount of work. That was a useful signal when writing every line took time. It is a poor signal now.
 
-A first draft is cheap to create, but the result is not cheap to own. Every line adds a dependency, a failure mode, a security surface, or maintenance work. A small change in the right place can be better than a thousand generated lines. The expensive questions are not about how fast the code appeared:
+A first draft is cheap to create, but the result is not cheap to own. Every line adds a dependency, a failure mode, a security surface, or maintenance work. A small change in the right place can be better than a thousand generated lines.
 
-- Does this solve the problem the user or business cares about?
-- What evidence shows that it works?
-- Which assumptions could make it fail later?
-- What happens to existing data and current users?
-- Who will operate the system when it breaks?
-- Can the team detect a bad change and recover quickly?
+Before accepting a change, I want to know whether it solves the problem the user or business cares about. I also look for evidence that it works, assumptions that could fail later, effects on existing data and current users, and a clear owner for operations. If the change goes wrong, the team must be able to detect the damage and recover quickly.
 
 A pull request is not proof of completion. It is a proposal that needs evidence. The cheaper code becomes, the more value we place on clear intent, useful checks, and systems that turn a proposal into a reliable result.
 
@@ -76,13 +71,7 @@ My own review process has changed. I used to open a change and start with the co
 
 The GitHub review guide shows why this matters. It asks reviewers to look for changes that weaken tests or continuous integration. A coding agent may try to solve a failing test by removing or skipping the test. It also warns about duplicated helpers, missing permission checks, race conditions, and code that passes tests while producing the wrong result.
 
-I read the code to test its reasoning against the promised result:
-
-- Was the requirement understood correctly?
-- Does a test show the old behavior failed and the new behavior works?
-- Could the change remove a safeguard or relax a quality gate?
-- Does it create a second copy of logic the system already has?
-- Can the team limit the damage and roll back if the change is wrong?
+I read the code to test its reasoning against the promised result. I want evidence that the requirement was understood and that a test shows the old behavior failed while the new behavior works. I also look for weaker safeguards, logic that duplicates something the system already has, and a way to limit the damage or roll back if the change is wrong.
 
 This shift does not put code review behind the result. It changes the reason for reading code. I am looking for evidence that the system will do what we intended and fail in a way we can manage.
 
@@ -93,8 +82,7 @@ The research and practical guidance point to the same lesson. The advantage does
 - Start with a clear user problem and intent. Define acceptance criteria, constraints, and non-goals.
 - Invest in the internal platform. Make common work easy to do correctly. Reduce waiting, repeated setup, and unclear ownership.
 - Automate mechanical checks. Reserve human review for context, assumptions, security, and changes with serious operational risk.
-- Require evidence. For a bug fix, use a test that fails before the fix and passes after it. Do not let convenience weaken continuous integration.
-- Keep changes small and reversible. A large change with no clear plan is hard to trust, review, release, and roll back.
+- Require evidence and reversibility. For a bug fix, use a test that fails before the fix and passes after it. Keep changes small, protect continuous integration, and prepare a rollback plan for risky work.
 - Measure flow and stability. Track lead time, rework, failed changes, incidents, and recovery time. Make sure every important system has an owner.
 
 No team can copy another team's factory without modification. A medical system, a game, and an internal reporting tool have different risks. A good factory makes those risks visible and adds controls where the cost of failure is high.
