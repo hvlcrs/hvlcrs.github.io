@@ -1,7 +1,6 @@
 [hugoVersion]
-  extended = true
-  min = "0.160.0"
+  min = "0.172.3"
 
 [[imports]]
 disable = false
-path = "github.com/nunocoracao/blowfish/v2"
+path = "github.com/nunocoracao/blowfish/v3"
